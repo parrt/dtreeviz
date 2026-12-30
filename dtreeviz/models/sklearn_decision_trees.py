@@ -18,6 +18,9 @@ class ShadowSKDTree(ShadowDecTree):
 
         self.node_to_samples = None
         super().__init__(tree_model, X_train, y_train, feature_names, target_name, class_names)
+        # scikit-learn trees convert object and string features to numbers when they are fitted
+        if self.X_train.dtype.kind in "OUS":
+            self.X_train = self.X_train.astype(float)
 
     def is_fit(self):
         return getattr(self.tree_model, 'tree_') is not None
