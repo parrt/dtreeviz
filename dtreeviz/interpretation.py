@@ -37,6 +37,7 @@ def explain_prediction_plain_english(shadow_tree: ShadowDecTree,
     node_feature_index = shadow_tree.get_features()
     feature_names = shadow_tree.feature_names
     node_threshold = shadow_tree.get_thresholds()
+    x = ShadowDecTree._get_x_instance(x)
     decision_node_path = shadow_tree.predict_path(x)
 
     # TODO - refactor this logic and find a way to make it simpler
