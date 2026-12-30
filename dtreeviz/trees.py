@@ -557,6 +557,8 @@ ex. viz_model = dtreeviz.model(tree_classifier,....,ai_chat=True)""")
                 describes the decision tree.
         """
 
+        x = ShadowDecTree._get_x_instance(x)
+
         def node_name(node: ShadowDecTreeNode) -> str:
             return f"node{node.id}"
 

@@ -313,7 +313,7 @@ class ShadowDecTree(ABC):
                 return walk(t.left, x)
             return walk(t.right, x)
 
-        leaf = walk(self.root, x)
+        leaf = walk(self.root, ShadowDecTree._get_x_instance(x))
         return leaf.prediction()
 
     def predict_path(self, x: np.ndarray) -> List:
@@ -337,7 +337,7 @@ class ShadowDecTree(ABC):
             return walk(t.right, x, path)
 
         path = []
-        walk(self.root, x, path)
+        walk(self.root, ShadowDecTree._get_x_instance(x), path)
         return path
 
     def get_leaf_sample_counts(self, min_samples=0, max_samples=None):
@@ -410,6 +410,13 @@ class ShadowDecTree(ABC):
         if isinstance(X_train, pd.DataFrame):
             X_train = X_train.values  # We recommend using :meth:`DataFrame.to_numpy` instead.
         return X_train
+
+    @staticmethod
+    def _get_x_instance(x):
+        # Features are looked up by position, but Series[int] looks values up by label.
+        if isinstance(x, pd.Series):
+            x = x.to_numpy()
+        return x
 
     @staticmethod
     def _get_y_data(y_train):
